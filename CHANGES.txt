@@ -1,0 +1,24 @@
+Watchmen Menu - changes
+
+0.2.0 (2026-11-14)
+------------------
+First release from this repository. Changes from 0.1.7:
+
+- Runs on the Steam KapowMulti.exe as well as KapowMultiDEDRM.exe: the exe is checked against a table of known exes
+  (header, code CRC32 0xDC316EC5, 14 code signatures, two vtable slots); the panel names the exe and notes the Steam exe's
+  2 GB address space. On an unknown exe the add-on installs nothing and writes a read-only probe to its log.
+- Cheats: game speed 0.10x .. 3.00x (normal speed during counters, throws and finishers), freeze, enemy mood (never attack,
+  ignore you, aggressive), unlock all abilities for the session.
+- Combat: damage multipliers for heroes and enemies, enemy health, one-hit kills (exact remaining health), bosses optional.
+- Physics: enemy knockback x1 .. x20, ragdoll on every hit, void rescue, launch recorder; bring enemies, keep dead bodies as
+  ragdolls, bring / stack / kick bodies, physics gun (turning and distance, photo mode), noclip / fly.
+- AI partner options (invulnerable, damage, never attacks, park), practice mode, dance and taunt commands, clear room, hero
+  speed, hero swap, Rorschach weapons (take, drop, spawn), skip camera scenes.
+- Camera: field of view, no shake, photo mode, first person; mouse sensitivity per axis and raw mouse input.
+- World overlays (health bars, damage numbers, NPC info, engine statistics), engine log capture, controls viewer.
+- Profile backups and restore, PROGRESS.kpw save editor; session stats; checkpoint and level select; teleport slots.
+- Bordello: outfit shuffle, outfit log, sub-boxes for dancer outfits and for Dominatrix_11 .. _20 when the data has them.
+- Sound quick toggles, ReShade compatibility self-test, read-only probes, "Send logs" report folders, crash and hang
+  logger, settings file with crash guard, hotkeys.
+
+What has run in the game and what has not: docs/KNOWN_LIMITS.md.

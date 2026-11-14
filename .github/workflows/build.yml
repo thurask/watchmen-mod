@@ -1,0 +1,71 @@
+name: build
+
+# Every push and pull request: build.sh (header hash check, self-contained headers, compile, binary checks).
+# A pushed tag v*: the same build, then a GitHub release with watchmen_menu.addon32 and its sha256.
+# The offline tests (test_host/run_tests.sh) need the game's exe and files, so they are not run here.
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Install the toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-i686-win32 binutils-mingw-w64-i686 python3-pefile python3-capstone
+      - name: Build
+        run: sh build.sh
+      - name: Checksum
+        run: |
+          cd build
+          sha256sum watchmen_menu.addon32 > SHA256SUMS.txt
+          cat BUILD_INFO.txt SHA256SUMS.txt
+          {
+            echo '### watchmen_menu.addon32'
+            echo '```'
+            cat BUILD_INFO.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchmen_menu
+          path: |
+            build/watchmen_menu.addon32
+            build/BUILD_INFO.txt
+            build/SHA256SUMS.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: watchmen_menu
+          path: dist
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Built by GitHub Actions from ${GITHUB_SHA}."
+            echo
+            echo '```'
+            cat dist/BUILD_INFO.txt
+            echo '```'
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-file notes.md \
+            dist/watchmen_menu.addon32 dist/SHA256SUMS.txt

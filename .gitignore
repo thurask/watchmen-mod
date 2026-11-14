@@ -1,0 +1,23 @@
+# build and test output
+/build/
+__pycache__/
+*.pyc
+# binaries are built, never committed (releases attach them)
+*.addon32
+*.dll
+*.exe
+*.o
+# files a test run or a user may leave behind
+BUILD_INFO.txt
+last_build_output.txt
+last_test_output.txt
+watchmen_menu.log
+watchmen_menu.ini
+watchmen_menu_reports/
+ReShade.log
+ReShade.ini
+*.kpw
+*.fragment
+*.block_h_z
+*.block_s_z
+watchmen_menu_data/
